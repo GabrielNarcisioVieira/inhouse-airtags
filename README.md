@@ -14,3 +14,9 @@ Antes de rodar o projeto, certifique-se de ter instalado:
 
 ```bash
 npm install -g @angular/cli
+```
+
+- Para iniciar o servidor utilize o comando abaixo:
+```bash
+ng serve
+```
