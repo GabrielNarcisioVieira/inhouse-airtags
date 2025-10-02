@@ -1,0 +1,33 @@
+<section class="container-fluid my-5 pt-5 pb-lg-4 px-xxl-4">
+  <h2 class="h4 mb-4">
+    <i class="fi-info-circle text-primary fs-5 mt-n1 me-2"></i>
+    Clients
+  </h2>
+
+  <form (ngSubmit)="addClient()" class="card card-body border-0 shadow-sm p-4 mb-4">
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label" for="name">Name <span class="text-danger">*</span></label>
+        <input class="form-control" id="name" name="name" [(ngModel)]="newClient.name" placeholder="Enter name"
+          required />
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label" for="email">Email <span class="text-danger">*</span></label>
+        <input class="form-control" type="email" id="email" name="email" [(ngModel)]="newClient.email"
+          placeholder="Enter email" required />
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add</button>
+  </form>
+
+  <ul class="list-group">
+    <li *ngFor="let c of clients" class="list-group-item d-flex justify-content-between align-items-center">
+      <span>{{ c.name }} - {{ c.email }}</span>
+      <button class="btn btn-sm btn-outline-danger" (click)="deleteClient(c.email)">
+        Delete
+      </button>
+    </li>
+  </ul>
+
+</section>

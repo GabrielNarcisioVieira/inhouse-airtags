@@ -1,0 +1,39 @@
+<section class="container-fluid my-5 pt-5 pb-lg-4 px-xxl-4">
+  <h2 class="h4 mb-4">
+    <i class="fi-smartphone text-primary fs-5 mt-n1 me-2"></i>
+    Devices
+  </h2>
+
+  <form (ngSubmit)="addDevice()" class="card card-body border-0 shadow-sm p-4 mb-4">
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label" for="macAddress">MAC Address <span class="text-danger">*</span></label>
+        <input class="form-control" id="macAddress" name="macAddress" [(ngModel)]="newDevice.macAddress"
+          placeholder="00:1B:44:11:3A:B7" required />
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label" for="name">Device Name <span class="text-danger">*</span></label>
+        <input class="form-control" id="name" name="name" [(ngModel)]="newDevice.name" placeholder="Ex: Router Sala"
+          required />
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Device</button>
+  </form>
+
+  <ul class="list-group">
+    <li *ngFor="let d of devices" class="list-group-item d-flex justify-content-between align-items-center">
+      <div>
+        <strong>{{ d.name }}</strong> - <code>{{ d.macAddress }}</code>
+        <span class="badge ms-2" [ngClass]="d.rented ? 'bg-danger' : 'bg-success'">
+          {{ d.rented ? 'Rented' : 'Available' }}
+        </span>
+      </div>
+
+      <button class="btn btn-sm btn-outline-danger" (click)="deleteDevice(d.id!)">
+        Delete
+      </button>
+    </li>
+  </ul>
+</section>
